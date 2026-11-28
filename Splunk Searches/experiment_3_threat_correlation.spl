@@ -1,0 +1,56 @@
+``` Count simulated leak reports ```
+index=soc_research source="*threat_intelligence.csv"
+| stats count as Total_Reports
+
+``` Threat severity distribution ```
+index=soc_research source="*threat_intelligence.csv"
+| stats count as total_reports by severity
+| eventstats sum(total_reports) as total
+| eval percentage=round(100*total_reports/total,2)
+| table severity total_reports percentage
+| sort - total_reports
+
+``` Match exposure and simulated dark web reports ```
+index=soc_research (source="*github_alerts.csv" OR source="*threat_intelligence.csv")
+| eval evidence_type=case(like(source,"%github_alerts.csv"),"GitHub Exposure",like(source,"%threat_intelligence.csv"),"Dark Web Report")
+| stats values(evidence_type) as Evidence values(repository) as Repository values(severity) as Severity dc(evidence_type) as Matching_Sources by credential_id
+| where Matching_Sources=2
+| table credential_id Repository Evidence Severity Matching_Sources
+| sort credential_id
+
+``` Match all three evidence types ```
+index=soc_research (source="*github_alerts.csv" OR source="*threat_intelligence.csv")
+| eval evidence_type=case(like(source,"%github_alerts.csv"),"GitHub Exposure",like(source,"%threat_intelligence.csv"),"Dark Web Report")
+| append [ search index=soc_research source="*login_events.csv"
+| eval status=lower(status)
+| sort 0 _time
+| streamstats time_window=5m count(eval(status="failed")) as recent_failures by username src_ip
+| where status="success" AND recent_failures>=2
+| eval evidence_type="Suspicious Login"
+]
+| stats values(evidence_type) as Evidence values(repository) as Repository values(username) as Username values(src_ip) as Source_IP dc(evidence_type) as Matching_Sources by credential_id
+| where Matching_Sources=3
+| table credential_id Repository Username Source_IP Evidence Matching_Sources
+| sort credential_id
+
+``` Investigate credential timeline ```
+index=soc_research (source="*github_alerts.csv" OR source="*login_events.csv" OR source="*threat_intelligence.csv")
+| where upper(trim(credential_id))="DEMO-KEY-001"
+| eval Event_Type=case(like(source,"%github_alerts.csv"),"GitHub Exposure",like(source,"%threat_intelligence.csv"),"Dark Web Report",like(source,"%login_events.csv"),"Login Activity")
+| sort 0 _time
+| table timestamp credential_id Event_Type repository username src_ip status severity
+
+``` Summarize distinct credentials by evidence level ```
+index=soc_research (source="*github_alerts.csv" OR source="*threat_intelligence.csv")
+| eval evidence_type=case(like(source,"%github_alerts.csv"),"GitHub Exposure",like(source,"%threat_intelligence.csv"),"Dark Web Report")
+| append [ search index=soc_research source="*login_events.csv"
+| eval status=lower(status)
+| sort 0 _time
+| streamstats time_window=5m count(eval(status="failed")) as recent_failures by username src_ip
+| where status="success" AND recent_failures>=2
+| eval evidence_type="Suspicious Login"
+]
+| stats dc(evidence_type) as Matching_Sources by credential_id
+| eval Evidence_Level=case(Matching_Sources=1,"One Source",Matching_Sources=2,"Two Sources",Matching_Sources=3,"Three Sources")
+| stats count as Total_Credentials by Evidence_Level
+| sort - Total_Credentials

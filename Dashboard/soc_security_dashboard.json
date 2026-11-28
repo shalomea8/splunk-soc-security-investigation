@@ -1,0 +1,1312 @@
+{
+    "title": "SOC Security Investigation",
+    "description": "",
+    "inputs": {
+        "input_global_trp": {
+            "options": {
+                "defaultValue": "-24h@h,now",
+                "token": "global_time"
+            },
+            "title": "Global Time Range",
+            "type": "input.timerange"
+        }
+    },
+    "defaults": {
+        "dataSources": {
+            "ds.search": {
+                "options": {
+                    "queryParameters": {
+                        "earliest": "$global_time.earliest$",
+                        "latest": "$global_time.latest$"
+                    }
+                }
+            },
+            "ds.spl2": {
+                "options": {
+                    "queryParameters": {
+                        "earliest": "$global_time.earliest$",
+                        "latest": "$global_time.latest$"
+                    }
+                }
+            }
+        },
+        "visualizations": {
+            "global": {
+                "showProgressBar": true
+            }
+        }
+    },
+    "visualizations": {
+        "viz_0X8FxnUU": {
+            "context": {
+                "convertedColorRange": [
+                    {
+                        "from": 100,
+                        "value": "#dc4e41"
+                    },
+                    {
+                        "from": 70,
+                        "to": 100,
+                        "value": "#f1813f"
+                    },
+                    {
+                        "from": 30,
+                        "to": 70,
+                        "value": "#f8be34"
+                    },
+                    {
+                        "from": 0,
+                        "to": 30,
+                        "value": "#0877a6"
+                    },
+                    {
+                        "to": 0,
+                        "value": "#53a051"
+                    }
+                ]
+            },
+            "dataSources": {
+                "primary": "ds_AbGFZB22"
+            },
+            "options": {
+                "majorColor": "#171d21",
+                "numberPrecision": 0,
+                "shouldUseThousandSeparators": true,
+                "sparklineDisplay": "below",
+                "trendDisplay": "absolute",
+                "unitPosition": "after"
+            },
+            "title": "Total Possible Credential Leak Reports",
+            "type": "splunk.singlevalue"
+        },
+        "viz_0r3k4ZAo": {
+            "options": {
+                "backgroundColor": "#000000",
+                "fontColor": "#f8be34",
+                "markdown": "## Research Objective\n\nThis project explores how Splunk helps security\nanalysts detect suspicious logins, track exposed\ncredentials, and connect potential security threats.\n\n## Research Question\n\nHow can Splunk detect threats related to stolen\ncredentials, and how does encryption affect\nthreat detection?"
+            },
+            "type": "splunk.markdown"
+        },
+        "viz_1lWWaHSW": {
+            "containerOptions": {
+                "title": {
+                    "color": "#E6B222"
+                }
+            },
+            "dataSources": {
+                "primary": "ds_G26KdZoD"
+            },
+            "options": {
+                "count": 20,
+                "dataOverlayMode": "none",
+                "drilldown": "none",
+                "showInternalFields": false,
+                "showRowNumbers": false
+            },
+            "title": "Suspicious Login Activity — 3 Failure Threshold",
+            "type": "splunk.table"
+        },
+        "viz_68tEYxy8": {
+            "dataSources": {
+                "primary": "ds_qU4gXT92"
+            },
+            "options": {
+                "count": 20,
+                "dataOverlayMode": "none",
+                "drilldown": "none",
+                "showInternalFields": false,
+                "showRowNumbers": false
+            },
+            "title": "Authentication Activity by User and Source IP",
+            "type": "splunk.table"
+        },
+        "viz_80lfASGn": {
+            "dataSources": {
+                "primary": "ds_JzADzKHl"
+            },
+            "options": {
+                "count": 20,
+                "dataOverlayMode": "none",
+                "drilldown": "none",
+                "showInternalFields": false,
+                "showRowNumbers": false
+            },
+            "title": "GitHub and Dark Web Credential Correlation",
+            "type": "splunk.table"
+        },
+        "viz_DJ0pbOLf": {
+            "options": {
+                "backgroundColor": "#000000",
+                "fontColor": "#f8be34",
+                "markdown": "# Experiment 2: Suspicious Login Detection\n\n## Research Objective\nEvaluate how Splunk detects suspicious login behavior\nby identifying repeated failed login attempts followed\nby a successful login within five minutes.\n\n## Key Findings\n- 66 simulated login scenarios evaluated.\n- 22 suspicious and 44 normal scenarios.\n- Three-failure threshold flagged 17 scenarios.\n- Two-failure threshold flagged 28 scenarios.\n- Detection accuracy improved from 74.24% to 90.91%.\n- Detection rate improved from 50% to 100%.\n- False-positive rate remained at 13.64%.\n\n## Conclusion\nReducing the detection threshold improved threat\ndetection without increasing false positives in\nthe simulated dataset."
+            },
+            "type": "splunk.markdown"
+        },
+        "viz_DcHG0mre": {
+            "options": {
+                "backgroundColor": "#000000",
+                "fontColor": "#f8be34",
+                "markdown": "# SOC Security Investigation\n\n### Detecting Dark Web-Related Security Threats Using Splunk\n\nShalome Anthony | Tuskegee University\n\nISCS 530 – Cryptography and Security\n\nIndependent Research Project | Fall 2026"
+            },
+            "type": "splunk.markdown"
+        },
+        "viz_EANTJNtX": {
+            "options": {
+                "backgroundColor": "#000000",
+                "fontColor": "#f8be34",
+                "markdown": "## Research Experiments\n\n1. Identify exposed GitHub credentials.\n2. Detect suspicious login activity.\n3. Connect potential dark web threats.\n4. Compare encrypted and unencrypted traffic.\n\n## Tools Used\n\n- Splunk: Security monitoring and log analysis.\n- Wireshark: Network traffic analysis.\n- Python: HTTP server testing.\n- CSV: Simulated security data.\n- SPL: Searching and analyzing data."
+            },
+            "type": "splunk.markdown"
+        },
+        "viz_F2BpJsZb": {
+            "dataSources": {
+                "primary": "ds_uftDeOvi"
+            },
+            "options": {
+                "count": 20,
+                "dataOverlayMode": "none",
+                "drilldown": "none",
+                "showInternalFields": false,
+                "showRowNumbers": false
+            },
+            "title": "Three-Source Credential Threat Correlation",
+            "type": "splunk.table"
+        },
+        "viz_GR2X7tya": {
+            "dataSources": {
+                "primary": "ds_BSakzGYB"
+            },
+            "options": {
+                "collapseThreshold": 0.01,
+                "labelDisplay": "valuesAndPercentage",
+                "seriesColors": [
+                    "#f1813f",
+                    "#dc4e41",
+                    "#00CDAF",
+                    "#DD9900",
+                    "#FF677B",
+                    "#CB2196",
+                    "#813193",
+                    "#0051B5",
+                    "#008C80",
+                    "#99B100",
+                    "#FFA476",
+                    "#FF6ACE",
+                    "#AE8CFF",
+                    "#00689D",
+                    "#00490A",
+                    "#465D00",
+                    "#9D6300",
+                    "#F6540B",
+                    "#FF969E",
+                    "#E47BFE"
+                ]
+            },
+            "title": "Threat Intelligence Severity Distribution",
+            "type": "splunk.pie"
+        },
+        "viz_JG7bA1Fj": {
+            "containerOptions": {
+                "title": {
+                    "color": "#f8be34"
+                }
+            },
+            "dataSources": {
+                "primary": "ds_pY4X7zs3"
+            },
+            "options": {
+                "majorColor": "#dc4e41",
+                "numberPrecision": 2,
+                "unit": "%"
+            },
+            "title": "Detection Accuracy",
+            "type": "splunk.singlevalue"
+        },
+        "viz_JpM9EQEs": {
+            "options": {
+                "backgroundColor": "#000000",
+                "fontColor": "#E6B222",
+                "markdown": "# Experiment 1: GitHub Credential Exposure Analysis\n\n## Research Objective\nAnalyze simulated GitHub credential exposure alerts\nto identify exposed credential types, severity\nlevels, affected repositories, and scanning tools.\n\n## Key Findings\n- 150 credential exposure alerts analyzed.\n- 54 high-severity alerts.\n- 76 medium-severity alerts.\n- 20 low-severity alerts.\n- Service credentials were the most frequently\n  reported credential type."
+            },
+            "type": "splunk.markdown"
+        },
+        "viz_N8VPY6xP": {
+            "containerOptions": {
+                "title": {
+                    "color": "#E6B222"
+                }
+            },
+            "dataSources": {
+                "primary": "ds_COoBUx68"
+            },
+            "options": {
+                "dataValuesDisplay": "all",
+                "legendDisplay": "right",
+                "legendTruncation": "ellipsisMiddle",
+                "showIndependentYRanges": false,
+                "showOverlayY2Axis": false,
+                "showRoundedY2AxisLabels": false,
+                "showSplitSeries": false,
+                "showY2MajorGridLines": true,
+                "stackMode": "auto",
+                "xAxisLabelRotation": 0,
+                "xAxisTitleVisibility": "show",
+                "y2AxisAbbreviation": "auto",
+                "y2AxisScale": "linear",
+                "y2AxisTitleVisibility": "show",
+                "yAxisAbbreviation": "auto",
+                "yAxisScale": "linear",
+                "yAxisTitleVisibility": "show"
+            },
+            "title": "Login Detection Threshold Comparison",
+            "type": "splunk.column"
+        },
+        "viz_QBPBgc3G": {
+            "options": {
+                "backgroundColor": "#000000",
+                "fontColor": "#f8be34",
+                "markdown": "## Key Findings\n\n- Detection accuracy improved from 74.24% to 90.91%.\n- The false-positive rate remained at 13.64%.\n- 18 credentials matched all three evidence sources.\n- Encryption protected messages while leaving\n  certain network information visible.\n\n## Limitations\n\nThis project used simulated security data rather\nthan actual stolen credentials or dark web records.\n\n## Conclusion\n\nEncryption protects sensitive information, while\nSplunk helps detect and investigate potential threats.\nBoth play an important role in network security."
+            },
+            "type": "splunk.markdown"
+        },
+        "viz_RQxI64fI": {
+            "containerOptions": {
+                "title": {
+                    "color": "#f8be34"
+                }
+            },
+            "dataSources": {
+                "primary": "ds_FWqh0sEb"
+            },
+            "options": {
+                "majorColor": "#dc4e41"
+            },
+            "title": "Total Threat Intelligence Reports",
+            "type": "splunk.singlevalue"
+        },
+        "viz_TUwVQbAv": {
+            "options": {
+                "src": "splunk-enterprise-kvstore://6b0a1d32e3e24825bbde2ea0"
+            },
+            "type": "splunk.image"
+        },
+        "viz_XWVKPNdc": {
+            "dataSources": {
+                "primary": "ds_5AHSBXFM"
+            },
+            "options": {
+                "dataValuesDisplay": "all",
+                "legendDisplay": "right",
+                "legendTruncation": "ellipsisMiddle",
+                "showIndependentYRanges": false,
+                "showOverlayY2Axis": false,
+                "showRoundedY2AxisLabels": false,
+                "showSplitSeries": false,
+                "showY2MajorGridLines": true,
+                "stackMode": "auto",
+                "xAxisLabelRotation": 0,
+                "xAxisTitleText": "Evidence Level",
+                "xAxisTitleVisibility": "show",
+                "y2AxisAbbreviation": "auto",
+                "y2AxisScale": "linear",
+                "y2AxisTitleVisibility": "show",
+                "yAxisAbbreviation": "auto",
+                "yAxisScale": "linear",
+                "yAxisTitleText": "Total Credentials",
+                "yAxisTitleVisibility": "show"
+            },
+            "title": "Credential Threat Correlation Summary",
+            "type": "splunk.column"
+        },
+        "viz_XZYjekvC": {
+            "containerOptions": {
+                "description": {
+                    "color": "#E6B222"
+                },
+                "title": {
+                    "color": "#E6B222"
+                }
+            },
+            "dataSources": {
+                "primary": "ds_lTbjFS7J"
+            },
+            "options": {
+                "labelDisplay": "valuesAndPercentage"
+            },
+            "showLastUpdated": false,
+            "showProgressBar": true,
+            "title": "Credential Exposures by Repository",
+            "type": "splunk.pie"
+        },
+        "viz_dXbbY8lW": {
+            "options": {
+                "src": "splunk-enterprise-kvstore://6b0a1d22e3e24825bbde2e9f"
+            },
+            "type": "splunk.image"
+        },
+        "viz_eUi7tXwD": {
+            "dataSources": {
+                "primary": "ds_E1xHiPCh"
+            },
+            "options": {
+                "count": 20,
+                "dataOverlayMode": "none",
+                "drilldown": "none",
+                "showInternalFields": false,
+                "showRowNumbers": false
+            },
+            "title": "Credential Investigation — DEMO-KEY-001",
+            "type": "splunk.table"
+        },
+        "viz_h4zwFlVh": {
+            "containerOptions": {
+                "title": {
+                    "color": "#f8be34"
+                }
+            },
+            "dataSources": {
+                "primary": "ds_ERJGbYoL"
+            },
+            "options": {
+                "majorColor": "#dc4e41"
+            },
+            "title": "Three-Source Credential Matches",
+            "type": "splunk.singlevalue"
+        },
+        "viz_hzReVe8N": {
+            "containerOptions": {
+                "title": {
+                    "color": "#f8be34"
+                }
+            },
+            "dataSources": {
+                "primary": "ds_3lLTpQIP"
+            },
+            "options": {
+                "majorColor": "#dc4e41"
+            },
+            "title": "Total Credential Exposure Alerts",
+            "type": "splunk.singlevalue"
+        },
+        "viz_i0t6Pasz": {
+            "containerOptions": {
+                "description": {
+                    "color": "#E6B222"
+                },
+                "title": {
+                    "color": "#E6B222"
+                }
+            },
+            "dataSources": {
+                "primary": "ds_iVgcNxRZ"
+            },
+            "options": {
+                "collapseThreshold": 0.01,
+                "labelDisplay": "valuesAndPercentage"
+            },
+            "title": "Credential Exposure Alerts by Severity",
+            "type": "splunk.pie"
+        },
+        "viz_iYJcDnt9": {
+            "options": {
+                "src": "splunk-enterprise-kvstore://6b0a1d0fe3e24825bbde2e9e"
+            },
+            "type": "splunk.image"
+        },
+        "viz_itxSUbvl": {
+            "containerOptions": {
+                "title": {
+                    "color": "#f8be34"
+                }
+            },
+            "dataSources": {
+                "primary": "ds_Ji0yUlqf"
+            },
+            "options": {
+                "majorColor": "#dc4e41"
+            },
+            "title": "Flagged Login Scenarios",
+            "type": "splunk.singlevalue"
+        },
+        "viz_ivXGmLoi": {
+            "containerOptions": {
+                "description": {
+                    "color": "#E6B222"
+                },
+                "title": {
+                    "color": "#E6B222"
+                }
+            },
+            "dataSources": {
+                "primary": "ds_LtEHEqf3"
+            },
+            "options": {
+                "dataValuesDisplay": "all",
+                "legendDisplay": "right",
+                "legendTruncation": "ellipsisMiddle",
+                "seriesColors": [
+                    "#009CEB",
+                    "#813193",
+                    "#00CDAF",
+                    "#DD9900",
+                    "#dc4e41",
+                    "#f8be44",
+                    "#7B56DB",
+                    "#FF677B",
+                    "#0051B5",
+                    "#99B100",
+                    "#FFA476",
+                    "#FF6ACE",
+                    "#AE8CFF",
+                    "#00689D",
+                    "#00490A",
+                    "#465D00",
+                    "#9D6300",
+                    "#F6540B",
+                    "#FF969E",
+                    "#E47BFE"
+                ],
+                "showIndependentYRanges": false,
+                "showOverlayY2Axis": false,
+                "showRoundedY2AxisLabels": false,
+                "showSplitSeries": false,
+                "showY2MajorGridLines": true,
+                "stackMode": "auto",
+                "xAxisLabelRotation": 0,
+                "xAxisTitleVisibility": "show",
+                "y2AxisAbbreviation": "auto",
+                "y2AxisScale": "linear",
+                "y2AxisTitleVisibility": "show",
+                "yAxisAbbreviation": "auto",
+                "yAxisScale": "linear",
+                "yAxisTitleVisibility": "show"
+            },
+            "title": "Exposed Credentials by Type",
+            "type": "splunk.column"
+        },
+        "viz_kIoklV6j": {
+            "options": {
+                "backgroundColor": "#000000",
+                "fontColor": "#f8be34",
+                "markdown": "## HTTP vs. HTTPS Comparison\n\n| Information | HTTP | HTTPS |\n|---|---|---|\n| Test message | Readable | Encrypted |\n| Request headers | Readable | Encrypted |\n| Source IP | Visible | Visible |\n| Destination IP | Visible | Visible |\n| Packet size | Visible | Visible |\n| Timing | Visible | Visible |"
+            },
+            "type": "splunk.markdown"
+        },
+        "viz_mYIWBszG": {
+            "containerOptions": {
+                "title": {
+                    "color": "#E6B222"
+                }
+            },
+            "dataSources": {
+                "primary": "ds_lgs8xy9l"
+            },
+            "options": {
+                "count": 20,
+                "dataOverlayMode": "none",
+                "drilldown": "none",
+                "showInternalFields": false,
+                "showRowNumbers": false
+            },
+            "title": "Login Detection Performance Evaluation",
+            "type": "splunk.table"
+        },
+        "viz_o88DIMfM": {
+            "containerOptions": {
+                "description": {
+                    "color": "#E6B222"
+                },
+                "title": {
+                    "color": "#E6B222"
+                }
+            },
+            "dataSources": {
+                "primary": "ds_uhsrR4YL"
+            },
+            "options": {
+                "dataValuesDisplay": "all",
+                "legendDisplay": "right",
+                "legendTruncation": "ellipsisMiddle",
+                "seriesColors": [
+                    "#813193",
+                    "#7B56DB",
+                    "#009CEB",
+                    "#DD9900",
+                    "#00CDAF",
+                    "#FF677B",
+                    "#CB2196",
+                    "#0051B5",
+                    "#008C80",
+                    "#99B100",
+                    "#FFA476",
+                    "#FF6ACE",
+                    "#AE8CFF",
+                    "#00689D",
+                    "#00490A",
+                    "#465D00",
+                    "#9D6300",
+                    "#F6540B",
+                    "#FF969E",
+                    "#E47BFE"
+                ],
+                "showIndependentYRanges": false,
+                "showRoundedY2AxisLabels": false,
+                "showSplitSeries": false,
+                "showY2MajorGridLines": true,
+                "stackMode": "auto",
+                "xAxisTitleVisibility": "show",
+                "y2AxisAbbreviation": "auto",
+                "y2AxisTitleVisibility": "show",
+                "yAxisAbbreviation": "auto",
+                "yAxisScale": "linear",
+                "yAxisTitleVisibility": "show"
+            },
+            "title": "Scanning Tool Visualization",
+            "type": "splunk.bar"
+        },
+        "viz_oMV8BWH5": {
+            "options": {
+                "backgroundColor": "#000000",
+                "fontColor": "#f8be34",
+                "markdown": "# Experiment 4: Encryption and Network Analysis\n\n## Research Objective\nInvestigate how encryption affects the information\nvisible to security analysts and how Splunk can\nsupport investigations using authentication logs.\n\n## Key Findings\n- HTTP transmitted the test message in plaintext.\n- HTTPS protected the test message using TLS encryption.\n- IP addresses, packet sizes, and timing remained visible.\n- Splunk analyzed simulated authentication logs without\n  requiring network traffic decryption.\n\n## Conclusion\nEncryption protects sensitive information during\ntransmission but does not prevent credential misuse.\nSecurity monitoring and encryption work together\nto improve network security.\n\n## Research Limitations\nThe authentication logs were simulated and were not\ngenerated by the captured HTTPS connection."
+            },
+            "type": "splunk.markdown"
+        },
+        "viz_re9LKnOt": {
+            "options": {
+                "backgroundColor": "#000000",
+                "fontColor": "#f8be34",
+                "markdown": "# Experiment 3: Dark Web Threat Correlation\n\n## Research Objective\nInvestigate how Splunk connects exposed GitHub\ncredentials, simulated dark web threat intelligence,\nand suspicious login activity using shared\ncredential identifiers.\n\n## Key Findings\n- 150 simulated threat intelligence reports analyzed.\n- 102 credentials matched GitHub exposure alerts\n  and dark web reports.\n- 201 unique credentials identified across the evidence.\n- 98 credentials matched one evidence source.\n- 85 credentials matched two evidence sources.\n- 18 credentials matched all three evidence sources.\n\n## Case Study\nDEMO-KEY-001 was selected to demonstrate how a\nSOC analyst can reconstruct a potential security\nincident using multiple evidence sources.\n\n## Conclusion\nSplunk helps analysts prioritize potential threats\nby connecting related security events. Correlation\nalone does not confirm credential compromise."
+            },
+            "type": "splunk.markdown"
+        },
+        "viz_vzxJmF35": {
+            "containerOptions": {
+                "title": {
+                    "color": "#E6B222"
+                }
+            },
+            "dataSources": {
+                "primary": "ds_yrCjLjce"
+            },
+            "options": {
+                "collapseThreshold": 0.01,
+                "labelDisplay": "valuesAndPercentage",
+                "seriesColors": [
+                    "#dc4e41",
+                    "#00CDAF",
+                    "#009CEB",
+                    "#DD9900",
+                    "#FF677B",
+                    "#CB2196",
+                    "#813193",
+                    "#0051B5",
+                    "#008C80",
+                    "#99B100",
+                    "#FFA476",
+                    "#FF6ACE",
+                    "#AE8CFF",
+                    "#00689D",
+                    "#00490A",
+                    "#465D00",
+                    "#9D6300",
+                    "#F6540B",
+                    "#FF969E",
+                    "#E47BFE"
+                ]
+            },
+            "title": "Successful vs. Failed Login Attempts",
+            "type": "splunk.pie"
+        },
+        "viz_xnGeG829": {
+            "containerOptions": {
+                "title": {
+                    "color": "#f8be34"
+                }
+            },
+            "dataSources": {
+                "primary": "ds_znXtAnCc"
+            },
+            "options": {
+                "majorColor": "#dc4e41",
+                "numberPrecision": 2,
+                "unit": "%"
+            },
+            "title": "Threat Detection Rate",
+            "type": "splunk.singlevalue"
+        }
+    },
+    "dataSources": {
+        "ds_3lLTpQIP": {
+            "name": "Search_1",
+            "options": {
+                "query": "index=soc_research source=\"*github_alerts.csv\"\n| stats count as Total_Alerts",
+                "queryParameters": {
+                    "earliest": "0",
+                    "latest": ""
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_5AHSBXFM": {
+            "name": "Credential Threat Correlation Summary search",
+            "options": {
+                "query": "index=soc_research (source=\"*github_alerts.csv\" OR source=\"*threat_intelligence.csv\")\n| eval evidence_type=case(like(source,\"%github_alerts.csv\"),\"GitHub Exposure\",like(source,\"%threat_intelligence.csv\"),\"Dark Web Report\")\n| append [\n    search index=soc_research source=\"*login_events.csv\"\n    | eval status=lower(status)\n    | sort 0 _time\n    | streamstats time_window=5m count(eval(status=\"failed\")) as recent_failures by username src_ip\n    | where status=\"success\" AND recent_failures>=2\n    | eval evidence_type=\"Suspicious Login\"\n]\n| stats dc(evidence_type) as Matching_Sources by credential_id\n| eval Evidence_Level=case(Matching_Sources=1,\"One Source\",Matching_Sources=2,\"Two Sources\",Matching_Sources=3,\"Three Sources\")\n| stats count as Total_Credentials by Evidence_Level\n| sort - Total_Credentials",
+                "queryParameters": {
+                    "earliest": "0",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_AbGFZB22": {
+            "name": "Total Possible Credential Leak Reports search",
+            "options": {
+                "query": "index=soc_research source=\"*threat_intelligence.csv\"\n| stats count as Total_Reports",
+                "queryParameters": {
+                    "earliest": "0",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_BSakzGYB": {
+            "name": "Threat Intelligence Severity Distribution search",
+            "options": {
+                "query": "index=soc_research source=\"*threat_intelligence.csv\"\n| stats count as total_reports by severity\n| eventstats sum(total_reports) as total\n| eval percentage=round((total_reports/total)*100,2)\n| table severity total_reports percentage\n| sort - total_reports",
+                "queryParameters": {
+                    "earliest": "0",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_COoBUx68": {
+            "name": "Login Detection Threshold Comparison search",
+            "options": {
+                "query": "index=soc_research source=\"*login_events.csv\"\n| eval status=lower(status)\n| sort 0 _time\n| streamstats time_window=5m count(eval(status=\"failed\")) as recent_failures by username src_ip\n| where status=\"success\"\n| stats dc(eval(if(recent_failures>=3,scenario_id,null()))) as Three_Failures dc(eval(if(recent_failures>=2,scenario_id,null()))) as Two_Failures\n| transpose 0 column_name=Detection_Threshold\n| rename \"row 1\" as Flagged_Scenarios",
+                "queryParameters": {
+                    "earliest": "0",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_E1xHiPCh": {
+            "name": "Credential Investigation _ DEMO-KEY-001 search",
+            "options": {
+                "query": "index=soc_research credential_id=\"DEMO-KEY-001\"\n| eval Event_Type=case(\n    like(source,\"%github_alerts.csv\"),\"GitHub Exposure\",\n    like(source,\"%threat_intelligence.csv\"),\"Dark Web Report\",\n    like(source,\"%login_events.csv\"),\"Login Activity\")\n| sort 0 _time\n| table timestamp credential_id Event_Type repository username src_ip status severity",
+                "queryParameters": {
+                    "earliest": "0",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_ERJGbYoL": {
+            "name": "Search_4",
+            "options": {
+                "query": "index=soc_research (source=\"*github_alerts.csv\" OR source=\"*threat_intelligence.csv\")\n| eval evidence_type=case(like(source,\"%github_alerts.csv\"),\"GitHub Exposure\",like(source,\"%threat_intelligence.csv\"),\"Dark Web Report\")\n| append [\n    search index=soc_research source=\"*login_events.csv\"\n    | eval status=lower(status)\n    | sort 0 _time\n    | streamstats time_window=5m count(eval(status=\"failed\")) as recent_failures by username src_ip\n    | where status=\"success\" AND recent_failures>=2\n    | eval evidence_type=\"Suspicious Login\"\n]\n| stats dc(evidence_type) as Matching_Sources by credential_id\n| where Matching_Sources=3\n| stats count as Priority_Credentials",
+                "queryParameters": {
+                    "earliest": "0",
+                    "latest": ""
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_FWqh0sEb": {
+            "name": "Search_2",
+            "options": {
+                "query": "index=soc_research source=\"*threat_intelligence.csv\"\n| stats count as Total_Reports",
+                "queryParameters": {
+                    "earliest": "0",
+                    "latest": ""
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_G26KdZoD": {
+            "name": "Suspicious Login Activity _ 3 Failure Threshold search",
+            "options": {
+                "query": "index=soc_research source=\"*login_events.csv\"\n| eval status=lower(status)\n| sort 0 _time\n| streamstats time_window=5m count(eval(status=\"failed\")) as recent_failures by username src_ip\n| where status=\"success\" AND recent_failures>=3\n| table timestamp scenario_id username src_ip credential_id recent_failures status\n| sort - recent_failures",
+                "queryParameters": {
+                    "earliest": "0",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_Ji0yUlqf": {
+            "name": "Search_3",
+            "options": {
+                "query": "index=soc_research source=\"*login_events.csv\"\n| eval status=lower(status)\n| sort 0 _time\n| streamstats time_window=5m count(eval(status=\"failed\")) as recent_failures by username src_ip\n| where status=\"success\" AND recent_failures>=2\n| stats dc(scenario_id) as Flagged_Scenarios",
+                "queryParameters": {
+                    "earliest": "0",
+                    "latest": ""
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_JzADzKHl": {
+            "name": "GitHub and Dark Web Credential Correlation search",
+            "options": {
+                "query": "index=soc_research (source=\"*github_alerts.csv\" OR source=\"*threat_intelligence.csv\")\n| eval evidence_type=case(like(source,\"%github_alerts.csv\"),\"GitHub Exposure\",like(source,\"%threat_intelligence.csv\"),\"Dark Web Report\")\n| stats values(evidence_type) as Evidence values(repository) as Repository values(severity) as Severity dc(evidence_type) as Matching_Sources by credential_id\n| where Matching_Sources=2\n| table credential_id Repository Evidence Severity Matching_Sources\n| sort credential_id",
+                "queryParameters": {
+                    "earliest": "0",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_LtEHEqf3": {
+            "name": "Exposed Credentials by Type search",
+            "options": {
+                "query": "index=soc_research source=\"*github_alerts.csv\"\n| stats count as total_exposures by credential_type\n| sort - total_exposures",
+                "queryParameters": {
+                    "earliest": "0",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_VQ0DyaqB": {
+            "name": "Exposed Credentials by Type search copy 1",
+            "options": {
+                "query": "index=soc_research source=\"*github_alerts.csv\"\n| stats count as total_exposures by credential_type\n| sort - total_exposures",
+                "queryParameters": {
+                    "earliest": "0",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_WqjyXLkm": {
+            "name": "Credential Investigation _ DEMO-KEY-2 search",
+            "options": {
+                "query": "index=soc_research credential_id=\"DEMO-KEY-001\"\n| eval Event_Type=case(\n    like(source,\"%github_alerts.csv\"),\"GitHub Exposure\",\n    like(source,\"%threat_intelligence.csv\"),\"Dark Web Report\",\n    like(source,\"%login_events.csv\"),\"Login Activity\")\n| sort 0 _time\n| table timestamp credential_id Event_Type repository username src_ip status severity",
+                "queryParameters": {
+                    "earliest": "0",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_g7828syD": {
+            "name": "Individual Credential Incident Timeline search",
+            "options": {
+                "query": "index=soc_research credential_id=\"DEMO-KEY-001\"\n| eval Event_Type=case(\n    like(source,\"%github_alerts.csv\"),\"GitHub Exposure\",\n    like(source,\"%threat_intelligence.csv\"),\"Dark Web Report\",\n    like(source,\"%login_events.csv\"),\"Login Activity\")\n| sort 0 _time\n| table timestamp credential_id Event_Type repository username src_ip status severity",
+                "queryParameters": {
+                    "earliest": "0",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_iVgcNxRZ": {
+            "name": "Credential Exposure Alerts by Severity - Pie chart search",
+            "options": {
+                "query": "index=soc_research source=\"*github_alerts.csv\"\n| stats count as total_alerts by severity\n| sort - total_alerts",
+                "queryParameters": {
+                    "earliest": "0",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_lTbjFS7J": {
+            "name": "Credential Exposures by Repository search",
+            "options": {
+                "query": "index=soc_research source=\"*github_alerts.csv\"\n| stats count as total_exposures by repository\n| sort - total_exposures",
+                "queryParameters": {
+                    "earliest": "0",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_lgs8xy9l": {
+            "name": "Login Detection Performance Evaluation search",
+            "options": {
+                "query": "index=soc_research source=\"*login_events.csv\"\n| eval status=lower(status)\n| sort 0 _time\n| streamstats time_window=5m count(eval(status=\"failed\")) as recent_failures by username src_ip\n| eval detected_3=if(status=\"success\" AND recent_failures>=3,1,0)\n| eval detected_2=if(status=\"success\" AND recent_failures>=2,1,0)\n| stats max(detected_3) as detected_3 max(detected_2) as detected_2 by scenario_id\n| inputlookup append=true ground_truth.csv\n| stats max(detected_3) as detected_3 max(detected_2) as detected_2 values(classification) as classification by scenario_id\n| fillnull value=0 detected_3 detected_2\n| eval classification=lower(trim(classification))\n| where classification=\"normal\" OR classification=\"suspicious\"\n| eval threshold=mvappend(\"3 Failures\",\"2 Failures\")\n| mvexpand threshold\n| eval detected=if(threshold=\"3 Failures\",detected_3,detected_2)\n| stats count(eval(classification=\"suspicious\" AND detected=1)) as TP\ncount(eval(classification=\"normal\" AND detected=1)) as FP\ncount(eval(classification=\"normal\" AND detected=0)) as TN\ncount(eval(classification=\"suspicious\" AND detected=0)) as FN by threshold\n| eval Accuracy=round(100*(TP+TN)/(TP+FP+TN+FN),2)\n| eval Detection_Rate=round(100*TP/(TP+FN),2)\n| eval False_Positive_Rate=round(100*FP/(FP+TN),2)\n| sort - threshold",
+                "queryParameters": {
+                    "earliest": "0",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_pY4X7zs3": {
+            "name": "Search_5",
+            "options": {
+                "query": "| makeresults\n| eval Detection_Accuracy=90.91\n| table Detection_Accuracy",
+                "queryParameters": {
+                    "earliest": "0",
+                    "latest": ""
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_qU4gXT92": {
+            "name": "Authentication Activity by User and Source IP search",
+            "options": {
+                "query": "index=soc_research source=\"*login_events.csv\"\n| eval status=lower(status)\n| stats count(eval(status=\"failed\")) as Failed_Attempts count(eval(status=\"success\")) as Successful_Attempts by username src_ip\n| eval Total_Attempts=Failed_Attempts+Successful_Attempts\n| where Failed_Attempts>0\n| sort - Failed_Attempts\n| table username src_ip Failed_Attempts Successful_Attempts Total_Attempts",
+                "queryParameters": {
+                    "earliest": "0",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_uftDeOvi": {
+            "name": "Three-Source Credential Threat Correlation search",
+            "options": {
+                "query": "index=soc_research (source=\"*github_alerts.csv\" OR source=\"*threat_intelligence.csv\")\n| eval evidence_type=case(like(source,\"%github_alerts.csv\"),\"GitHub Exposure\",like(source,\"%threat_intelligence.csv\"),\"Dark Web Report\")\n| append [\n    search index=soc_research source=\"*login_events.csv\"\n    | eval status=lower(status)\n    | sort 0 _time\n    | streamstats time_window=5m count(eval(status=\"failed\")) as recent_failures by username src_ip\n    | where status=\"success\" AND recent_failures>=2\n    | eval evidence_type=\"Suspicious Login\"\n]\n| stats values(evidence_type) as Evidence values(repository) as Repository values(username) as Username values(src_ip) as Source_IP dc(evidence_type) as Matching_Sources by credential_id\n| where Matching_Sources=3\n| table credential_id Repository Username Source_IP Evidence Matching_Sources",
+                "queryParameters": {
+                    "earliest": "0",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_uhsrR4YL": {
+            "name": "Scanning Tool Visualization search",
+            "options": {
+                "query": "index=soc_research source=\"*github_alerts.csv\"\n| stats count as total_alerts by scanner\n| sort - total_alerts",
+                "queryParameters": {
+                    "earliest": "0",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_yrCjLjce": {
+            "name": "Successful vs. Failed Login Attempts search",
+            "options": {
+                "query": "index=soc_research source=\"*login_events.csv\"\n| stats count as total_logins by status\n| eventstats sum(total_logins) as total\n| eval percentage=round((total_logins/total)*100,2)\n| eval percentage=percentage.\"%\"\n| table status total_logins percentage",
+                "queryParameters": {
+                    "earliest": "0",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_znXtAnCc": {
+            "name": "Search_6",
+            "options": {
+                "query": "| makeresults\n| eval Detection_Rate=100\n| table Detection_Rate",
+                "queryParameters": {
+                    "earliest": "0",
+                    "latest": ""
+                }
+            },
+            "type": "ds.search"
+        }
+    },
+    "layout": {
+        "globalInputs": [
+            "input_global_trp"
+        ],
+        "layoutDefinitions": {
+            "layout_1": {
+                "options": {
+                    "height": 960,
+                    "width": 1440
+                },
+                "structure": [
+                    {
+                        "item": "viz_hzReVe8N",
+                        "position": {
+                            "h": 148,
+                            "w": 486,
+                            "x": 0,
+                            "y": 189
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_RQxI64fI",
+                        "position": {
+                            "h": 148,
+                            "w": 485,
+                            "x": 486,
+                            "y": 189
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_itxSUbvl",
+                        "position": {
+                            "h": 148,
+                            "w": 470,
+                            "x": 971,
+                            "y": 189
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_h4zwFlVh",
+                        "position": {
+                            "h": 152,
+                            "w": 486,
+                            "x": 0,
+                            "y": 337
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_JG7bA1Fj",
+                        "position": {
+                            "h": 152,
+                            "w": 485,
+                            "x": 486,
+                            "y": 337
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_xnGeG829",
+                        "position": {
+                            "h": 152,
+                            "w": 470,
+                            "x": 971,
+                            "y": 337
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_0r3k4ZAo",
+                        "position": {
+                            "h": 189,
+                            "w": 721,
+                            "x": 720,
+                            "y": 0
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_DcHG0mre",
+                        "position": {
+                            "h": 189,
+                            "w": 720,
+                            "x": 0,
+                            "y": 0
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_QBPBgc3G",
+                        "position": {
+                            "h": 267,
+                            "w": 839,
+                            "x": 601,
+                            "y": 489
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_EANTJNtX",
+                        "position": {
+                            "h": 267,
+                            "w": 601,
+                            "x": 0,
+                            "y": 489
+                        },
+                        "type": "block"
+                    }
+                ],
+                "type": "grid"
+            },
+            "layout_1J588Ufj": {
+                "options": {
+                    "width": 1440
+                },
+                "structure": [
+                    {
+                        "item": "viz_oMV8BWH5",
+                        "position": {
+                            "h": 370,
+                            "w": 1441,
+                            "x": 0,
+                            "y": 0
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_iYJcDnt9",
+                        "position": {
+                            "h": 546,
+                            "w": 548,
+                            "x": 0,
+                            "y": 370
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_68tEYxy8",
+                        "position": {
+                            "h": 1014,
+                            "w": 1441,
+                            "x": 0,
+                            "y": 1473
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_TUwVQbAv",
+                        "position": {
+                            "h": 546,
+                            "w": 422,
+                            "x": 1019,
+                            "y": 370
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_dXbbY8lW",
+                        "position": {
+                            "h": 546,
+                            "w": 471,
+                            "x": 548,
+                            "y": 370
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_kIoklV6j",
+                        "position": {
+                            "h": 557,
+                            "w": 1441,
+                            "x": 0,
+                            "y": 916
+                        },
+                        "type": "block"
+                    }
+                ],
+                "type": "grid"
+            },
+            "layout_4fudozGD": {
+                "options": {
+                    "width": 1440
+                },
+                "structure": [
+                    {
+                        "item": "viz_XZYjekvC",
+                        "position": {
+                            "h": 469,
+                            "w": 721,
+                            "x": 720,
+                            "y": 600
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_o88DIMfM",
+                        "position": {
+                            "h": 469,
+                            "w": 720,
+                            "x": 0,
+                            "y": 600
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_i0t6Pasz",
+                        "position": {
+                            "h": 248,
+                            "w": 721,
+                            "x": 720,
+                            "y": 0
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_JpM9EQEs",
+                        "position": {
+                            "h": 248,
+                            "w": 720,
+                            "x": 0,
+                            "y": 0
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_ivXGmLoi",
+                        "position": {
+                            "h": 352,
+                            "w": 1441,
+                            "x": 0,
+                            "y": 248
+                        },
+                        "type": "block"
+                    }
+                ],
+                "type": "grid"
+            },
+            "layout_jCSdIoKf": {
+                "options": {
+                    "width": 1440
+                },
+                "structure": [
+                    {
+                        "item": "viz_80lfASGn",
+                        "position": {
+                            "h": 900,
+                            "w": 720,
+                            "x": 721,
+                            "y": 0
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_GR2X7tya",
+                        "position": {
+                            "h": 271,
+                            "w": 721,
+                            "x": 0,
+                            "y": 629
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_F2BpJsZb",
+                        "position": {
+                            "h": 700,
+                            "w": 1441,
+                            "x": 0,
+                            "y": 900
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_XWVKPNdc",
+                        "position": {
+                            "h": 400,
+                            "w": 1441,
+                            "x": 0,
+                            "y": 1600
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_re9LKnOt",
+                        "position": {
+                            "h": 443,
+                            "w": 721,
+                            "x": 0,
+                            "y": 0
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_0X8FxnUU",
+                        "position": {
+                            "h": 186,
+                            "w": 721,
+                            "x": 0,
+                            "y": 443
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_eUi7tXwD",
+                        "position": {
+                            "h": 800,
+                            "w": 1441,
+                            "x": 0,
+                            "y": 2000
+                        },
+                        "type": "block"
+                    }
+                ],
+                "type": "grid"
+            },
+            "layout_rJn2yMwD": {
+                "options": {
+                    "width": 1440
+                },
+                "structure": [
+                    {
+                        "item": "viz_N8VPY6xP",
+                        "position": {
+                            "h": 494,
+                            "w": 436,
+                            "x": 1005,
+                            "y": 356
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_mYIWBszG",
+                        "position": {
+                            "h": 268,
+                            "w": 1441,
+                            "x": 0,
+                            "y": 850
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_vzxJmF35",
+                        "position": {
+                            "h": 356,
+                            "w": 721,
+                            "x": 720,
+                            "y": 0
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_DJ0pbOLf",
+                        "position": {
+                            "h": 356,
+                            "w": 720,
+                            "x": 0,
+                            "y": 0
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_1lWWaHSW",
+                        "position": {
+                            "h": 494,
+                            "w": 1005,
+                            "x": 0,
+                            "y": 356
+                        },
+                        "type": "block"
+                    }
+                ],
+                "type": "grid"
+            }
+        },
+        "options": {},
+        "tabs": {
+            "items": [
+                {
+                    "label": "Overview",
+                    "layoutId": "layout_1"
+                },
+                {
+                    "label": "Experiment 1 — Credential Exposure",
+                    "layoutId": "layout_4fudozGD"
+                },
+                {
+                    "label": "Experiment 2 — Suspicious Login Detection",
+                    "layoutId": "layout_rJn2yMwD"
+                },
+                {
+                    "label": "Experiment 3 — Dark Web Threat Correlation",
+                    "layoutId": "layout_jCSdIoKf"
+                },
+                {
+                    "label": "Experiment 4 — Encryption Analysis",
+                    "layoutId": "layout_1J588Ufj"
+                }
+            ]
+        }
+    },
+    "applicationProperties": {
+        "hideEdit": false,
+        "hideExport": false
+    }
+}

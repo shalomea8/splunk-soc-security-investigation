@@ -1,0 +1,54 @@
+``` Count login events ```
+index=soc_research source="*login_events.csv"
+| stats count as total_login_events
+
+``` Login status distribution ```
+index=soc_research source="*login_events.csv"
+| stats count as total_logins by status
+
+``` Flag successful logins after three failures in five minutes ```
+index=soc_research source="*login_events.csv"
+| eval status=lower(status)
+| sort 0 _time
+| streamstats time_window=5m count(eval(status="failed")) as recent_failures by username src_ip
+| where status="success" AND recent_failures>=3
+| table timestamp scenario_id username src_ip credential_id recent_failures status
+| sort - recent_failures
+
+``` Inspect scenario S02 ```
+index=soc_research source="*login_events.csv"
+| where lower(scenario_id)="s02"
+| sort 0 _time
+| table timestamp scenario_id username src_ip credential_id status
+
+``` Compare flagged scenario counts ```
+index=soc_research source="*login_events.csv"
+| eval status=lower(status)
+| sort 0 _time
+| streamstats time_window=5m count(eval(status="failed")) as recent_failures by username src_ip
+| where status="success"
+| stats dc(eval(if(recent_failures>=3,scenario_id,null()))) as Three_Failures dc(eval(if(recent_failures>=2,scenario_id,null()))) as Two_Failures
+| transpose 0 column_name=Detection_Threshold
+| rename "row 1" as Flagged_Scenarios
+
+``` Evaluate against ground_truth.csv lookup ```
+index=soc_research source="*login_events.csv"
+| eval status=lower(status)
+| sort 0 _time
+| streamstats time_window=5m count(eval(status="failed")) as recent_failures by username src_ip
+| eval detected_3=if(status="success" AND recent_failures>=3,1,0)
+| eval detected_2=if(status="success" AND recent_failures>=2,1,0)
+| stats max(detected_3) as detected_3 max(detected_2) as detected_2 by scenario_id
+| inputlookup append=true ground_truth.csv
+| stats max(detected_3) as detected_3 max(detected_2) as detected_2 values(classification) as classification by scenario_id
+| fillnull value=0 detected_3 detected_2
+| eval classification=lower(trim(classification))
+| where classification="normal" OR classification="suspicious"
+| eval threshold=mvappend("3 Failures","2 Failures")
+| mvexpand threshold
+| eval detected=if(threshold="3 Failures",detected_3,detected_2)
+| stats count(eval(classification="suspicious" AND detected=1)) as TP count(eval(classification="normal" AND detected=1)) as FP count(eval(classification="normal" AND detected=0)) as TN count(eval(classification="suspicious" AND detected=0)) as FN by threshold
+| eval Accuracy=round(100*(TP+TN)/(TP+FP+TN+FN),2)
+| eval Detection_Rate=round(100*TP/(TP+FN),2)
+| eval False_Positive_Rate=round(100*FP/(FP+TN),2)
+| sort - threshold

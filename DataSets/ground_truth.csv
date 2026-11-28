@@ -1,0 +1,67 @@
+scenario_id,classification,description
+S01,Normal,Normal successful login
+S02,Suspicious,Simulated attacker fails three times then succeeds
+S03,Normal,Employee mistypes password once
+S04,Suspicious,Simulated attacker fails twice then succeeds
+S05,Normal,Employee forgets password three times
+S06,Normal,Normal successful login
+S07,Normal,Employee forgets password three times
+S08,Normal,Normal successful login
+S09,Suspicious,Simulated unauthorized access after three failures
+S10,Normal,Employee mistypes password once
+S11,Normal,Normal successful login
+S12,Suspicious,Simulated unauthorized access after two failures
+S13,Suspicious,Simulated unauthorized access after two failures
+S14,Normal,Employee mistypes password once
+S15,Normal,Employee mistypes password once
+S16,Normal,Employee forgets password three times
+S17,Normal,Normal successful login
+S18,Normal,Employee forgets password three times
+S19,Normal,Employee mistypes password once
+S20,Suspicious,Simulated unauthorized access after two failures
+S21,Normal,Normal successful login
+S22,Normal,Normal successful login
+S23,Suspicious,Simulated unauthorized access after two failures
+S24,Suspicious,Simulated unauthorized access after three failures
+S25,Suspicious,Simulated unauthorized access after two failures
+S26,Normal,Normal successful login
+S27,Suspicious,Simulated unauthorized access after three failures
+S28,Suspicious,Simulated unauthorized access after three failures
+S29,Normal,Normal successful login
+S30,Normal,Employee mistypes password once
+S31,Normal,Normal successful login
+S32,Normal,Normal successful login
+S33,Normal,Normal successful login
+S34,Normal,Normal successful login
+S35,Suspicious,Simulated unauthorized access after two failures
+S36,Normal,Normal successful login
+S37,Suspicious,Simulated unauthorized access after three failures
+S38,Normal,Normal successful login
+S39,Normal,Employee mistypes password once
+S40,Normal,Normal successful login
+S41,Normal,Normal successful login
+S42,Suspicious,Simulated unauthorized access after two failures
+S43,Normal,Normal successful login
+S44,Suspicious,Simulated unauthorized access after two failures
+S45,Suspicious,Simulated unauthorized access after three failures
+S46,Suspicious,Simulated unauthorized access after three failures
+S47,Normal,Normal successful login
+S48,Normal,Normal successful login
+S49,Normal,Employee mistypes password once
+S50,Normal,Employee mistypes password once
+S51,Suspicious,Simulated unauthorized access after two failures
+S52,Suspicious,Simulated unauthorized access after three failures
+S53,Suspicious,Simulated unauthorized access after three failures
+S54,Normal,Employee forgets password three times
+S55,Suspicious,Simulated unauthorized access after three failures
+S56,Normal,Normal successful login
+S57,Normal,Normal successful login
+S58,Normal,Normal successful login
+S59,Suspicious,Simulated unauthorized access after two failures
+S60,Normal,Employee mistypes password once
+S61,Normal,Normal successful login
+S62,Normal,Employee forgets password three times
+S63,Normal,Normal successful login
+S64,Normal,Normal successful login
+S65,Normal,Employee mistypes password once
+S66,Normal,Normal successful login

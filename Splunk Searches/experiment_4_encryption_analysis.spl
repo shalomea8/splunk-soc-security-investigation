@@ -1,0 +1,8 @@
+``` Analyze synthetic authentication logs independently of Wireshark captures ```
+index=soc_research source="*login_events.csv"
+| eval status=lower(status)
+| stats count(eval(status="failed")) as Failed_Attempts count(eval(status="success")) as Successful_Attempts by username src_ip
+| eval Total_Attempts=Failed_Attempts+Successful_Attempts
+| where Failed_Attempts>0
+| sort - Failed_Attempts
+| table username src_ip Failed_Attempts Successful_Attempts Total_Attempts
